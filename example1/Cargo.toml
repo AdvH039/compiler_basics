@@ -1,0 +1,22 @@
+[package]
+name = "inst-counter"
+version = "0.1.0"
+edition = "2021"
+
+
+
+[dependencies]
+pliron = "0.11.0"                     # <-- replace with the exact version you need
+pliron-llvm = "0.11.0"                 # <-- replace with the exact version you need
+clap = { version = "4.5", features = ["derive"] }   # "derive" gives you the `Parser` macro
+log  = { version = "0.4", features = ["release_max_level_warn"] }
+env_logger = "0.10"
+llvm-sys = "211"
+
+
+[dev-dependencies]
+expect-test   = "1.4"   # replace with the latest if you want
+tempfile      = "3.8"
+assert_cmd    = "2.0"
+cargo-manifest = "0.1"
+

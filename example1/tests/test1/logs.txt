@@ -1,0 +1,96 @@
+[2025-12-04T14:39:53Z DEBUG inst_counter] pliron LLVM-IR:
+    builtin.module @tests_test1_ir_bc 
+    {
+      ^block1v1():
+        llvm.global @_str : llvm.array [4 x builtin.integer i8]
+          [llvm_symbol_name: builtin.string ".str", llvm_global_linkage: llvm.linkage PrivateLinkage, llvm_alignment: llvm.align 1] = 
+        {
+          ^entry_block2v1():
+            op3v1_res0 = llvm.constant <builtin.integer <37: i8>> : builtin.integer i8;
+            op4v1_res0 = llvm.constant <builtin.integer <100: i8>> : builtin.integer i8;
+            op5v1_res0 = llvm.constant <builtin.integer <32: i8>> : builtin.integer i8;
+            op6v1_res0 = llvm.constant <builtin.integer <0: i8>> : builtin.integer i8;
+            op7v1_res0 = llvm.undef : llvm.array [4 x builtin.integer i8];
+            op8v1_res0 = llvm.insert_value op7v1_res0[0], op3v1_res0 : llvm.array [4 x builtin.integer i8];
+            op9v1_res0 = llvm.insert_value op8v1_res0[1], op4v1_res0 : llvm.array [4 x builtin.integer i8];
+            op10v1_res0 = llvm.insert_value op9v1_res0[2], op5v1_res0 : llvm.array [4 x builtin.integer i8];
+            op11v1_res0 = llvm.insert_value op10v1_res0[3], op6v1_res0 : llvm.array [4 x builtin.integer i8];
+            llvm.return op11v1_res0
+        };
+        llvm.func @main: llvm.func <builtin.integer i32() variadic = false>
+          [llvm_function_linkage: llvm.linkage ExternalLinkage] 
+        {
+          ^entry_block3v1():
+            op14v1_res0 = llvm.constant <builtin.integer <1: i32>> : builtin.integer i32;
+            op19v1_res0 = llvm.constant <builtin.integer <0: i32>> : builtin.integer i32;
+            op21v1_res0 = llvm.constant <builtin.integer <20: i64>> : builtin.integer i64;
+            op27v1_res0 = llvm.constant <builtin.integer <5: i32>> : builtin.integer i32;
+            op52v1_res0 = llvm.addressof @_str : llvm.ptr ;
+            op15v1_res0 = llvm.alloca [builtin.integer i32 x op14v1_res0] [align : 4] : llvm.ptr ;
+            op16v1_res0 = llvm.alloca [llvm.ptr  x op14v1_res0] [align : 8] : llvm.ptr ;
+            op17v1_res0 = llvm.alloca [builtin.integer i32 x op14v1_res0] [align : 4] : llvm.ptr ;
+            op18v1_res0 = llvm.alloca [builtin.integer i32 x op14v1_res0] [align : 4] : llvm.ptr ;
+            llvm.store *op15v1_res0 <- op19v1_res0 [align : 4];
+            op22v1_res0 = llvm.call @malloc (op21v1_res0) : llvm.func <llvm.ptr (builtin.integer i64) variadic = false>;
+            llvm.store *op16v1_res0 <- op22v1_res0 [align : 8];
+            llvm.store *op17v1_res0 <- op19v1_res0 [align : 4];
+            llvm.br ^block4v1()
+    
+          ^block4v1():
+            op26v1_res0 = llvm.load op17v1_res0 [align : 4] : builtin.integer i32;
+            op28v1_res0 = llvm.icmp op26v1_res0 <SLT> op27v1_res0 : builtin.integer i1;
+            llvm.cond_br if op28v1_res0 ^block5v1() else ^block7v1()
+    
+          ^block5v1():
+            op30v1_res0 = llvm.load op17v1_res0 [align : 4] : builtin.integer i32;
+            op31v1_res0 = llvm.add op30v1_res0, op14v1_res0 <{nsw=true,nuw=false}>: builtin.integer i32;
+            op32v1_res0 = llvm.load op16v1_res0 [align : 8] : llvm.ptr ;
+            op33v1_res0 = llvm.load op17v1_res0 [align : 4] : builtin.integer i32;
+            op34v1_res0 = llvm.sext op33v1_res0 to builtin.integer i64;
+            op35v1_res0 = llvm.gep <builtin.integer i32> (op32v1_res0, op34v1_res0)[OperandIdx(1)] : llvm.ptr ;
+            llvm.store *op35v1_res0 <- op31v1_res0 [align : 4];
+            llvm.br ^block6v1()
+    
+          ^block6v1():
+            op38v1_res0 = llvm.load op17v1_res0 [align : 4] : builtin.integer i32;
+            op39v1_res0 = llvm.add op38v1_res0, op14v1_res0 <{nsw=true,nuw=false}>: builtin.integer i32;
+            llvm.store *op17v1_res0 <- op39v1_res0 [align : 4];
+            llvm.br ^block4v1()
+    
+          ^block7v1():
+            llvm.store *op18v1_res0 <- op19v1_res0 [align : 4];
+            llvm.br ^block8v1()
+    
+          ^block8v1():
+            op44v1_res0 = llvm.load op18v1_res0 [align : 4] : builtin.integer i32;
+            op45v1_res0 = llvm.icmp op44v1_res0 <SLT> op27v1_res0 : builtin.integer i1;
+            llvm.cond_br if op45v1_res0 ^block9v1() else ^block11v1()
+    
+          ^block9v1():
+            op47v1_res0 = llvm.load op16v1_res0 [align : 8] : llvm.ptr ;
+            op48v1_res0 = llvm.load op18v1_res0 [align : 4] : builtin.integer i32;
+            op49v1_res0 = llvm.sext op48v1_res0 to builtin.integer i64;
+            op50v1_res0 = llvm.gep <builtin.integer i32> (op47v1_res0, op49v1_res0)[OperandIdx(1)] : llvm.ptr ;
+            op51v1_res0 = llvm.load op50v1_res0 [align : 4] : builtin.integer i32;
+            op53v1_res0 = llvm.call @printf (op52v1_res0, op51v1_res0) : llvm.func <builtin.integer i32(llvm.ptr ) variadic = true>;
+            llvm.br ^block10v1()
+    
+          ^block10v1():
+            op55v1_res0 = llvm.load op18v1_res0 [align : 4] : builtin.integer i32;
+            op56v1_res0 = llvm.add op55v1_res0, op14v1_res0 <{nsw=true,nuw=false}>: builtin.integer i32;
+            llvm.store *op18v1_res0 <- op56v1_res0 [align : 4];
+            llvm.br ^block8v1()
+    
+          ^block11v1():
+            llvm.return op19v1_res0
+        };
+        llvm.func @malloc: llvm.func <llvm.ptr (builtin.integer i64) variadic = false>
+          [llvm_function_linkage: llvm.linkage ExternalLinkage];
+        llvm.func @printf: llvm.func <builtin.integer i32(llvm.ptr ) variadic = true>
+          [llvm_function_linkage: llvm.linkage ExternalLinkage]
+    }
+[2025-12-04T14:39:53Z DEBUG inst_counter] some func value
+[2025-12-04T14:39:53Z DEBUG inst_counter] some func value
+[2025-12-04T14:39:53Z DEBUG inst_counter] some func value
+[2025-12-04T14:39:53Z INFO  inst_counter] No of LLVM instructions are 41 
+    

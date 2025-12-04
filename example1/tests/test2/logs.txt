@@ -1,0 +1,19 @@
+[2025-12-04T14:43:41Z DEBUG inst_counter] pliron LLVM-IR:
+    builtin.module @tests_test2_ir_bc 
+    {
+      ^block1v1():
+        llvm.func @main: llvm.func <builtin.integer i32() variadic = false>
+          [llvm_function_linkage: llvm.linkage ExternalLinkage] 
+        {
+          ^entry_block2v1():
+            op3v1_res0 = llvm.constant <builtin.integer <1: i32>> : builtin.integer i32;
+            op6v1_res0 = llvm.constant <builtin.integer <0: i32>> : builtin.integer i32;
+            op4v1_res0 = llvm.alloca [builtin.integer i32 x op3v1_res0] [align : 4] : llvm.ptr ;
+            op5v1_res0 = llvm.alloca [llvm.struct <struct_myStructure { builtin.integer i32, builtin.integer i8 }> x op3v1_res0] [align : 4] : llvm.ptr ;
+            llvm.store *op4v1_res0 <- op6v1_res0 [align : 4];
+            llvm.return op6v1_res0
+        }
+    }
+[2025-12-04T14:43:41Z DEBUG inst_counter] some func value
+[2025-12-04T14:43:41Z INFO  inst_counter] No of LLVM instructions are 4 
+    

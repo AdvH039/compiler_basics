@@ -1,7 +1,0 @@
-[package]
-name = "inst-counter"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-llvm-sys = "100"   # ← Just the version — NO features unless needed
