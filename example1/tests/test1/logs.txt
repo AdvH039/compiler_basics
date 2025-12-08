@@ -1,4 +1,4 @@
-[2025-12-04T14:39:53Z DEBUG inst_counter] pliron LLVM-IR:
+[2025-12-08T19:25:56Z DEBUG inst_counter] pliron LLVM-IR:
     builtin.module @tests_test1_ir_bc 
     {
       ^block1v1():
@@ -89,8 +89,11 @@
         llvm.func @printf: llvm.func <builtin.integer i32(llvm.ptr ) variadic = true>
           [llvm_function_linkage: llvm.linkage ExternalLinkage]
     }
-[2025-12-04T14:39:53Z DEBUG inst_counter] some func value
-[2025-12-04T14:39:53Z DEBUG inst_counter] some func value
-[2025-12-04T14:39:53Z DEBUG inst_counter] some func value
-[2025-12-04T14:39:53Z INFO  inst_counter] No of LLVM instructions are 41 
+[2025-12-08T19:25:56Z INFO  inst_counter] No of LLVM instructions in pliron module are 60 
+    
+[2025-12-08T19:25:56Z INFO  inst_counter] No of Store Ops in pliron module are 7 
+    
+[2025-12-08T19:25:56Z INFO  inst_counter] No of Load Ops in pliron module are 10 
+    
+[2025-12-08T19:25:56Z INFO  inst_counter] No of LLVM instructions in LLVMModule are 41 
     

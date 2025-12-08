@@ -1,4 +1,4 @@
-[2025-12-04T14:43:41Z DEBUG inst_counter] pliron LLVM-IR:
+[2025-12-08T19:25:59Z DEBUG inst_counter] pliron LLVM-IR:
     builtin.module @tests_test2_ir_bc 
     {
       ^block1v1():
@@ -14,6 +14,11 @@
             llvm.return op6v1_res0
         }
     }
-[2025-12-04T14:43:41Z DEBUG inst_counter] some func value
-[2025-12-04T14:43:41Z INFO  inst_counter] No of LLVM instructions are 4 
+[2025-12-08T19:25:59Z INFO  inst_counter] No of LLVM instructions in pliron module are 7 
+    
+[2025-12-08T19:25:59Z INFO  inst_counter] No of Store Ops in pliron module are 1 
+    
+[2025-12-08T19:25:59Z INFO  inst_counter] No of Load Ops in pliron module are 0 
+    
+[2025-12-08T19:25:59Z INFO  inst_counter] No of LLVM instructions in LLVMModule are 4 
     
